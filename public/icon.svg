@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#e8eef8"/>
+  
+  <!-- Magnifying glass circle -->
+  <circle cx="230" cy="220" r="120" fill="none" stroke="#3b6de2" stroke-width="28"/>
+  
+  <!-- Magnifying glass handle -->
+  <rect x="320" y="310" width="28" height="110" rx="14" fill="#2a4faa" transform="rotate(45 334 365)"/>
+  <rect x="320" y="340" width="28" height="50" rx="14" fill="#1e3a7a" transform="rotate(45 334 365)"/>
+  
+  <!-- Dollar coin -->
+  <circle cx="230" cy="220" r="80" fill="#f5a623"/>
+  <circle cx="230" cy="220" r="65" fill="#f7b84e"/>
+  <text x="230" y="248" font-size="90" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold">$</text>
+  
+  <!-- Sparkles -->
+  <polygon points="120,100 125,85 130,100 145,105 130,110 125,125 120,110 105,105" fill="#f5a623"/>
+  <polygon points="380,150 384,138 388,150 400,154 388,158 384,170 380,158 368,154" fill="#f5a623"/>
+  <polygon points="140,340 143,332 146,340 154,343 146,346 143,354 140,346 132,343" fill="#f5a623"/>
+  <polygon points="360,280 362,274 364,280 370,282 364,284 362,290 360,284 354,282" fill="#f5a623"/>
+  
+  <!-- Small dots -->
+  <circle cx="100" cy="160" r="5" fill="#e74c3c"/>
+  <circle cx="380" cy="100" r="5" fill="#2ecc71"/>
+  <circle cx="150" cy="380" r="4" fill="#3b6de2"/>
+  <circle cx="370" cy="350" r="4" fill="#e74c3c"/>
+</svg>

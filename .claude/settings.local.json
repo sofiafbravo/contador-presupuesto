@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(~/.claude/skills/gstack/bin/gstack-review-read)",
+      "Read(//private/tmp/**)",
+      "Bash(npx create-vite@latest contador-tmp --template react-ts)",
+      "Bash(cp -r /tmp/contador-tmp/* /tmp/contador-tmp/.gitignore .)",
+      "Bash(rm -rf /tmp/contador-tmp)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(open http://localhost:5174)",
+      "Bash(npx vercel:*)"
+    ]
+  }
+}
