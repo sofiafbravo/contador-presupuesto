@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react'
 import { nanoid } from 'nanoid'
-import type { AppState, Project, Session, RecurringSubscription, Settings } from '../lib/types'
+import type { AppState, Project, Session, Payment, RecurringSubscription, Settings } from '../lib/types'
 import { DEFAULT_STATE } from '../lib/types'
 import { load, save } from '../lib/storage'
 import { checkRecurring } from '../lib/recurring'
@@ -13,6 +13,8 @@ type Action =
   | { type: 'ADD_SESSION'; payload: Omit<Session, 'id'> }
   | { type: 'EDIT_SESSION'; payload: { id: string; updates: Partial<Session> } }
   | { type: 'DELETE_SESSION'; payload: { id: string } }
+  | { type: 'ADD_PAYMENT'; payload: Omit<Payment, 'id'> }
+  | { type: 'DELETE_PAYMENT'; payload: { id: string } }
   | { type: 'ADD_RECURRING'; payload: Omit<RecurringSubscription, 'id'> }
   | { type: 'UPDATE_RECURRING'; payload: { id: string; updates: Partial<RecurringSubscription> } }
   | { type: 'DELETE_RECURRING'; payload: { id: string } }
@@ -74,6 +76,16 @@ function reducer(state: AppState, action: Action): AppState {
       return {
         ...state,
         sessions: state.sessions.filter((s) => s.id !== action.payload.id),
+      }
+    case 'ADD_PAYMENT':
+      return {
+        ...state,
+        payments: [...state.payments, { ...action.payload, id: nanoid() }],
+      }
+    case 'DELETE_PAYMENT':
+      return {
+        ...state,
+        payments: state.payments.filter((p) => p.id !== action.payload.id),
       }
     case 'ADD_RECURRING':
       return {

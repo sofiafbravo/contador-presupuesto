@@ -12,7 +12,7 @@ Personal project cost tracker for a freelance developer. Tracks hours, AI token 
 - lucide-react (icons)
 - date-fns (dates)
 - nanoid (IDs)
-- localStorage (persistence, schema v2)
+- localStorage (persistence, schema v3)
 - Vitest + React Testing Library (tests)
 
 ## Commands
@@ -30,7 +30,7 @@ src/
 ├── main.tsx                   # Entry with AppProvider
 ├── components/
 │   ├── Dashboard.tsx          # Summary cards, date filters, project list (active + closed)
-│   ├── ProjectDetail.tsx      # Cost breakdown, cobrado/margen, sessions, close project
+│   ├── ProjectDetail.tsx      # Cost breakdown, cobrado/margen, pagos/saldo, sessions, close project
 │   ├── ProjectCard.tsx        # Sidebar project item
 │   ├── SessionForm.tsx        # Create/edit session, CC hook import, API vs sub toggle
 │   ├── ProjectForm.tsx        # Create project modal (name + rate)
@@ -41,7 +41,7 @@ src/
 ├── lib/
 │   ├── types.ts               # TypeScript interfaces, schema version, defaults
 │   ├── storage.ts             # localStorage CRUD, export/import, migrations
-│   ├── calculations.ts        # sessionTotal, projectTotal, monthOverMonth, allocateGlobalSubs
+│   ├── calculations.ts        # sessionTotal, projectTotal, monthOverMonth, allocateGlobalSubs, totalGlobalSubCost
 │   ├── recurring.ts           # Auto-add recurring subs on app load
 │   └── __tests__/             # Unit tests (planned)
 └── index.css                  # Tailwind imports + safe-area
@@ -52,14 +52,16 @@ src/
 All data in localStorage. totalCost always derived, never stored. hourlyRateUsed is snapshot per session.
 
 - `projects[]` — id, name, createdAt, status (active|completed), hourlyRate, charged
+- `payments[]` — id, projectId, date, amount, note (payment tracking per project)
 - `sessions[]` — id, projectId, date, hours, hourlyRateUsed, tokenCost, **tokenCostIsApi**, subscriptionCost, subscriptionDetail, otherCost, otherDetail, notes
 - `recurringSubscriptions[]` — id, projectId (null = global prorate), name, amount, active, lastAddedMonth
-- `settings` — defaultHourlyRate, schemaVersion (current: 2)
+- `settings` — defaultHourlyRate, schemaVersion (current: 3)
 
 ### Key behaviors
 - **tokenCostIsApi**: false = subscription (reference only, no cost). true = API pay-per-use (sums to cost)
 - **Global subs (projectId=null)**: Prorated across projects by hours worked per month
-- **Schema migrations**: Run on load. v1→v2 added tokenCostIsApi (defaults false)
+- **Schema migrations**: Run on load. v1→v2 added tokenCostIsApi (defaults false). v2→v3 added payments[]
+- **Payments**: charged = monto facturado al cliente. payments[] = cobros reales. Saldo pendiente = charged - sum(payments)
 - **Recurring subs**: On app load, check if months are missing, auto-create session entries
 
 ## Design

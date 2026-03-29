@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-29",
+  "hours": 0.75,
+  "tokenCost": 5.50,
+  "notes": "Feature: seguimiento de cobros por proyecto (Payment model, historial, saldo pendiente). Fix: Dashboard no incluia subs globales en costo total. Session archiving en sessions/.",
+  "project": "contador-presupuesto",
+  "apiToggle": false
+}

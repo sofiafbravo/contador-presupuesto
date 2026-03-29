@@ -31,6 +31,14 @@ export interface RecurringSubscription {
   lastAddedMonth: string // "YYYY-MM"
 }
 
+export interface Payment {
+  id: string
+  projectId: string
+  date: string
+  amount: number
+  note: string
+}
+
 // Suscripcion global: se proratea entre proyectos segun horas del mes
 // Ejemplo: Claude Code Max $200/mes, 40h totales en marzo
 // Proyecto A: 20h → $100, Proyecto B: 15h → $75, Proyecto C: 5h → $25
@@ -49,11 +57,12 @@ export interface Settings {
 export interface AppState {
   projects: Project[]
   sessions: Session[]
+  payments: Payment[]
   recurringSubscriptions: RecurringSubscription[]
   settings: Settings
 }
 
-export const CURRENT_SCHEMA_VERSION = 2
+export const CURRENT_SCHEMA_VERSION = 3
 
 export const DEFAULT_SETTINGS: Settings = {
   defaultHourlyRate: 15,
@@ -63,6 +72,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export const DEFAULT_STATE: AppState = {
   projects: [],
   sessions: [],
+  payments: [],
   recurringSubscriptions: [],
   settings: DEFAULT_SETTINGS,
 }

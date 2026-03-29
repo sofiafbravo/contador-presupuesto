@@ -1,0 +1,8 @@
+{
+  "date": "2026-03-29",
+  "hours": 3.0,
+  "tokenCost": 15.00,
+  "notes": "Build completo desde cero: proyecto Vite+React+Tailwind, CRUD proyectos, formulario sesiones, dashboard con filtros, cobrado/margen, suscripciones globales prorrateadas, tokens API vs sub, cerrar proyecto, PWA, deploy Vercel.",
+  "project": "contador-presupuesto",
+  "apiToggle": false
+}

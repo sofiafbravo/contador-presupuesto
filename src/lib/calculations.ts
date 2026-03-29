@@ -126,6 +126,25 @@ export function projectTotalGlobalSubCost(
   return total
 }
 
+/**
+ * Get total prorated global subscription cost across all projects and months.
+ */
+export function totalGlobalSubCost(
+  globalSubs: RecurringSubscription[],
+  sessions: Session[],
+  projects: Project[]
+): number {
+  const months = new Set(sessions.map((s) => s.date.slice(0, 7)))
+  let total = 0
+  for (const month of months) {
+    const allocs = allocateGlobalSubs(globalSubs, sessions, projects, month)
+    for (const a of allocs) {
+      total += a.allocations.reduce((sum, al) => sum + al.amount, 0)
+    }
+  }
+  return total
+}
+
 export function formatCurrency(amount: number): string {
   return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }

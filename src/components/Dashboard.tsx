@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react'
-import { Clock, DollarSign, FolderOpen, TrendingDown, TrendingUp, Receipt, Calendar } from 'lucide-react'
+import { Clock, DollarSign, FolderOpen, TrendingDown, TrendingUp, Receipt, Calendar, Banknote } from 'lucide-react'
 import { startOfMonth, endOfMonth, subMonths, startOfWeek, endOfWeek, startOfYear, endOfYear } from 'date-fns'
 import { useApp } from '../context/AppContext'
-import { projectTotal, projectHours, monthOverMonth, formatCurrency } from '../lib/calculations'
+import { projectTotal, projectHours, monthOverMonth, totalGlobalSubCost, projectTotalGlobalSubCost, formatCurrency } from '../lib/calculations'
 import { EmptyState } from './EmptyState'
 
 type DateFilter = 'all' | 'week' | 'month' | '3months' | 'year' | 'custom'
@@ -66,12 +66,16 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
     )
   }
 
-  const allTotal = projectTotal(filteredSessions)
+  const globalSubs = state.recurringSubscriptions.filter((r) => r.projectId === null)
+  const allTotal = projectTotal(filteredSessions) + totalGlobalSubCost(globalSubs, filteredSessions, state.projects)
   const allHours = projectHours(filteredSessions)
   const mom = monthOverMonth(state.sessions)
   const allProjects = [...activeProjects, ...completedProjects]
   const totalCharged = allProjects.reduce((sum, p) => sum + (p.charged ?? 0), 0)
-  const totalMargin = totalCharged > 0 ? totalCharged - projectTotal(state.sessions) : null
+  const totalPaid = state.payments.reduce((sum, p) => sum + p.amount, 0)
+  const totalPending = totalCharged - totalPaid
+  const allCostWithGlobal = projectTotal(state.sessions) + totalGlobalSubCost(globalSubs, state.sessions, state.projects)
+  const totalMargin = totalCharged > 0 ? totalCharged - allCostWithGlobal : null
 
   const filterLabel = {
     all: 'Todo',
@@ -156,6 +160,22 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
           color="blue"
         />
       </div>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+        <SummaryCard
+          icon={<Banknote size={20} />}
+          label="Cobrado"
+          value={formatCurrency(totalPaid)}
+          color="green"
+        />
+        {totalCharged > 0 && (
+          <SummaryCard
+            icon={<DollarSign size={20} />}
+            label="Pendiente de Cobro"
+            value={formatCurrency(totalPending)}
+            color={totalPending > 0 ? 'orange' : 'green'}
+          />
+        )}
+      </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         <SummaryCard
           icon={<FolderOpen size={20} />}
@@ -186,8 +206,10 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {activeProjects.map((p) => {
           const sessions = filteredSessions.filter((s) => s.projectId === p.id)
-          const total = projectTotal(sessions)
+          const total = projectTotal(sessions) + projectTotalGlobalSubCost(globalSubs, filteredSessions, state.projects, p.id)
           const hours = projectHours(sessions)
+          const paid = state.payments.filter((pay) => pay.projectId === p.id).reduce((s, pay) => s + pay.amount, 0)
+          const pending = p.charged !== null ? p.charged - paid : null
 
           return (
             <div key={p.id} className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
@@ -203,6 +225,11 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
                     margen: {formatCurrency(p.charged - total)}
                   </span>
                 )}
+                {pending !== null && pending > 0 && (
+                  <span className="text-orange-500">
+                    pendiente: {formatCurrency(pending)}
+                  </span>
+                )}
               </div>
             </div>
           )
@@ -216,8 +243,10 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {completedProjects.map((p) => {
               const sessions = filteredSessions.filter((s) => s.projectId === p.id)
-              const total = projectTotal(sessions)
+              const total = projectTotal(sessions) + projectTotalGlobalSubCost(globalSubs, filteredSessions, state.projects, p.id)
               const hours = projectHours(sessions)
+              const paid = state.payments.filter((pay) => pay.projectId === p.id).reduce((s, pay) => s + pay.amount, 0)
+              const pending = p.charged !== null ? p.charged - paid : null
 
               return (
                 <div key={p.id} className="bg-gray-50 border border-gray-100 rounded-xl p-4 opacity-80">
@@ -234,6 +263,11 @@ export function Dashboard({ onCreateProject }: DashboardProps) {
                     {p.charged !== null && (
                       <span className={p.charged - total >= 0 ? 'text-green-500' : 'text-red-400'}>
                         margen: {formatCurrency(p.charged - total)}
+                      </span>
+                    )}
+                    {pending !== null && pending > 0 && (
+                      <span className="text-orange-500">
+                        pendiente: {formatCurrency(pending)}
                       </span>
                     )}
                   </div>

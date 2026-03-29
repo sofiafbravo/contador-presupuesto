@@ -15,6 +15,9 @@
 - [x] Cerrar proyecto (entregado) con seccion en dashboard
 - [x] Mobile-first responsive + PWA + deploy Vercel
 - [x] Numeros con separadores de mil
+- [x] **Seguimiento de cobros**: Payment model, historial de pagos por proyecto, saldo pendiente, cards cobrado/pendiente en Dashboard
+- [x] **Fix: Dashboard global subs**: Costo total del Dashboard no incluia subs globales prorrateadas. Ahora usa totalGlobalSubCost()
+- [x] **Archivado de sesiones**: Directorio sessions/ con JSONs por sesion para cargar en la app
 
 ## Backlog - Proximas prioridades
 
@@ -44,3 +47,4 @@
 - [ ] **Idempotencia en recurring check**: Si abris dos tabs, el check de suscripciones recurrentes podria crear duplicados. Baja probabilidad (tool personal, un tab). Fix: check if entry for sub+month already exists before adding.
 - [ ] **localStorage backup automatico**: No hay proteccion contra borrado accidental del browser. El export/import manual es el unico backup. Posible mejora: auto-export a un JSON en disco via una API simple.
 - [ ] **Tests de componentes**: Solo hay test plan, no hay tests escritos aun. Los lib/ tests son triviales (pure functions), los component tests necesitan RTL.
+- [ ] **Dashboard "Este Mes" no incluye subs globales**: La card "Este Mes" usa monthOverMonth() que solo suma sessionTotal sin subs globales. Menor impacto, pero inconsistente con el costo total.

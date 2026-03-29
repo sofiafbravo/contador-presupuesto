@@ -12,6 +12,7 @@ export function load(): AppState {
     const state = {
       projects: parsed.projects ?? [],
       sessions: parsed.sessions ?? [],
+      payments: parsed.payments ?? [],
       recurringSubscriptions: parsed.recurringSubscriptions ?? [],
       settings: {
         defaultHourlyRate: parsed.settings?.defaultHourlyRate ?? DEFAULT_STATE.settings.defaultHourlyRate,
@@ -62,6 +63,7 @@ export function importJSON(jsonStr: string): { success: boolean; state?: AppStat
     const state: AppState = {
       projects: parsed.projects ?? [],
       sessions: parsed.sessions ?? [],
+      payments: parsed.payments ?? [],
       recurringSubscriptions: parsed.recurringSubscriptions ?? [],
       settings: {
         defaultHourlyRate: parsed.settings?.defaultHourlyRate ?? DEFAULT_STATE.settings.defaultHourlyRate,
@@ -108,6 +110,11 @@ function migrate(state: AppState): AppState {
       ...s,
       tokenCostIsApi: (s as unknown as Record<string, unknown>).tokenCostIsApi === true,
     }))
+  }
+
+  // v2 → v3: add payments array
+  if (current.settings.schemaVersion < 3) {
+    current.payments = current.payments ?? []
   }
 
   current.settings.schemaVersion = CURRENT_SCHEMA_VERSION

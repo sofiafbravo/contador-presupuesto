@@ -11,7 +11,8 @@
       "Bash(npx tsc:*)",
       "Bash(npx vite:*)",
       "Bash(open http://localhost:5174)",
-      "Bash(npx vercel:*)"
+      "Bash(npx vercel:*)",
+      "Bash(npm run:*)"
     ]
   }
 }
